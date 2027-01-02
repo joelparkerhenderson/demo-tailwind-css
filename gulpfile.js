@@ -9,10 +9,8 @@ function css(cb) {
   gulp
     .src('./src/**/*.css')
     .pipe(postcss([
-      require('tailwindcss'),
-      require('autoprefixer'),
-      require('@tailwindcss/forms'),
-      require('@tailwindcss/typography')
+      require('@tailwindcss/postcss'),
+      require('autoprefixer')
     ]))
     .pipe(gulp.dest('dist/'));
   cb();

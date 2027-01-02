@@ -59,59 +59,22 @@ mkdir dist
 
 ## Add Tailwind
 
-Install Tailwind and its peer autoprefixer:
+Install Tailwind CSS and its command line interface:
 
 ```sh
-npm install --save-dev tailwindcss@^3.0.24
-npm install --save-dev autoprefixer@^10.4.4
+npm install --save-dev tailwindcss @tailwindcss/cli
 ```
 
-Initialize:
-
-```sh
-npx tailwindcss init
-```
-
-Output:
-
-```sh
-Created Tailwind CSS config file: tailwind.config.js
-```
-
-File `tailwind.config.js` is:
-
-```js
-module.exports = {
-  content: [],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-}
-```
-
-Edit to add content:
-
-```js
-module.exports = {
-  content: ["./src/**/*.{html,js}"],
-  theme: {
-    extend: {},
-  },
-  plugins: [],
-}
-```
-
+Tailwind CSS 4 is configured in CSS and finds your content files automatically,
+so it needs no `tailwind.config.js` file.
 
 
 ## Add Tailwind directives
 
-Create file `src/style.css` and add Tailwind directives:
+Create file `src/style.css` and import Tailwind:
 
 ```css
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 ```
 
 
@@ -122,7 +85,7 @@ For simple projects you can use the Tailwind CLI tool to process your CSS.
 Use the `-i` input option and `-o` output option:
 
 ```sh
-npx tailwindcss -i ./src/style.css -o ./dist/style.css --watch
+npx @tailwindcss/cli -i ./src/style.css -o ./dist/style.css --watch
 ```
 
 Verify the output file contains Tailwind CSS:
@@ -177,17 +140,12 @@ npm install --save-dev @tailwindcss/forms
 npm install --save-dev @tailwindcss/typography
 ```
 
-Update the file `tailwind.config.js`:
+Update the file `src/style.css`:
 
-```js
-module.exports = {
-  //…
-  plugins: [
-    require('@tailwindcss/forms'),
-    require('@tailwindcss/typography'),
-    //…
-  ],
-}
+```css
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
 ```
 
 See the demo file with HTML code that uses the plugins as described below:
@@ -343,7 +301,7 @@ PostCSS is a post-processor for cascading style sheets.
 Install:
 
 ```sh
-npm install --save-dev gulp-postcss@^9.0.1
+npm install --save-dev postcss gulp-postcss@^9.0.1 @tailwindcss/postcss autoprefixer
 ```
 
 If you also want the PostCSS command line interface:
@@ -360,10 +318,8 @@ function css(cb) {
   gulp
     .src('./src/**/*.css')
     .pipe(postcss([
-      require('tailwindcss'),
-      require('autoprefixer'),
-      require('@tailwindcss/forms'),
-      require('@tailwindcss/typography')
+      require('@tailwindcss/postcss'),
+      require('autoprefixer')
     ]))
     .pipe(gulp.dest('dist/'));
   cb();
@@ -386,7 +342,7 @@ Output:
 
 ```text
 /*
-! tailwindcss v3.0.24 | MIT License | https://tailwindcss.com
+! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com
 */
 …
 ```
@@ -461,6 +417,13 @@ Example to show or hide a div:
         World
     </div>
 </div>
+```
+
+
+## Test
+
+```sh
+npm test
 ```
 
 
