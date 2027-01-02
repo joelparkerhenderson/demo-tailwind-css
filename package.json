@@ -4,7 +4,7 @@
   "description": "Demo Tailwind CSS",
   "main": "gulpfile.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -26,9 +26,10 @@
   "dependencies": {
     "@tailwindcss/forms": "^0.5.0",
     "@tailwindcss/line-clamp": "^0.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "autoprefixer": "^10.6.1",
-    "tailwindcss": "^3.4.19"
+    "autoprefixer": "^10.7.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "alpinejs": "^3.9.6",
@@ -37,7 +38,8 @@
     "gulp-cli": "^3.0.0",
     "gulp-postcss": "^9.0.1",
     "npm-check-updates": "^23.1.0",
-    "pino": "^7.10.0"
+    "pino": "^7.10.0",
+    "postcss": "^8.5.35"
   },
   "overrides": {
     "postcss-selector-parser": "^6.1.6"
